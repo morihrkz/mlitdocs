@@ -2,78 +2,93 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#00205b">
 <title>各種文書</title>
 <style>
-  :root{
-    --accent:#25364A; --accent-light:#EEF2E4; --border:#C8CEC0; --text:#2D3325;
-    --muted:#72786B; --label:#3A4032; --bg:#F5F3EC; --white:#fff; --radius:8px;
+  :root {
+    color-scheme: only light;
+    --bg: #fff; --text: #000; --muted: #3b4350; --accent: #00205b;
+    --surface: #fff; --border: #cfd5dc;
+    --accent-soft: rgba(0, 32, 91, .09);
+    --accent-line: rgba(0, 32, 91, .45);
+    --shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 8px 24px -12px rgba(0, 0, 0, .18);
   }
-  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-  body{
-    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",Meiryo,sans-serif;
-    background:var(--bg);color:var(--text);font-size:15px;line-height:1.8;min-height:100vh;
-    -webkit-text-size-adjust:100%;
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  body {
+    margin: 0; color: var(--text); font-size: 1.2rem; line-height: 1.75;
+    background: var(--bg) radial-gradient(900px 500px at 85% -10%, rgba(0, 32, 91, .10), transparent 60%) no-repeat;
+    background-attachment: fixed; min-height: 100vh;
   }
-  .site-header{background:var(--accent);color:#fff;padding:5px 20px;display:flex;align-items:center;}
-  .site-header h1{font-size:14px;font-weight:700;letter-spacing:.03em;}
-  .container{max-width:900px;margin:0 auto;padding:24px 16px 80px;}
-  .doc-meta{font-size:13px;color:var(--muted);margin:0 0 20px;}
-  .doc-list{display:flex;flex-direction:column;gap:10px;}
-  .doc-card{
-    display:block;background:var(--white);border:1px solid var(--border);border-radius:var(--radius);
-    padding:16px 18px;text-decoration:none;color:var(--accent);
-  }
-  .doc-card:hover{background:var(--accent-light);}
-  .doc-card .doc-title{font-weight:700;font-size:15.5px;}
-  .doc-card .doc-desc{margin-top:4px;font-size:12.5px;color:var(--muted);}
+  main { max-width: 1100px; margin: 0 auto; padding: 3.5rem clamp(1rem, 4vw, 3.5rem) 6rem; }
+  a { color: var(--accent); text-underline-offset: .2em; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  ::selection { background: var(--accent); color: #fff; }
 
-  @media (max-width:560px){
-    body{font-size:14px;}
-    .site-header{padding:4px 14px;}
-    .site-header h1{font-size:12.5px;}
-    .container{padding:18px 12px 70px;}
+  h1 {
+    margin: 0 0 .3rem; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.25; letter-spacing: .01em;
+    color: var(--text);
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent)); -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .lead { margin: 0 0 2rem; font-size: 1.2rem; color: var(--muted); letter-spacing: .06em; }
+
+  ul.cards {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr)); gap: 14px;
+  }
+  li.card {
+    position: relative; display: flex; flex-direction: column; margin: 0;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 16px 20px 14px; box-shadow: var(--shadow);
+    transition: border-color .2s, transform .2s;
+  }
+  li.card:hover { border-color: var(--accent-line); transform: translateY(-2px); }
+  li.card:focus-within { border-color: var(--accent); outline: 3px solid var(--accent); outline-offset: 2px; }
+  .card a { font-size: 1.25rem; font-weight: 700; line-height: 1.5; color: var(--text); text-decoration: none; overflow-wrap: anywhere; }
+  .card a::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+  .card a:focus-visible { outline: none; }
+  li.card:hover a { color: var(--accent); }
+  .card p { margin: auto 0 0; padding-top: .5rem; font-size: 1rem; line-height: 1.7; color: var(--muted); overflow-wrap: anywhere; }
+
+  @media (max-width: 640px) {
+    main { padding-top: 2.5rem; }
+    li.card { padding: 14px 16px 12px; }
   }
 </style>
 </head>
 <body>
 
-<header class="site-header">
-  <h1>各種文書</h1>
-</header>
+<main>
+<h1>各種文書</h1>
+<p class="lead">閲覧したい文書を選んでください。</p>
 
-<div class="container">
-
-  <p class="doc-meta">閲覧したい文書を選んでください。</p>
-
-  <div class="doc-list">
-    <a class="doc-card" href="002010809.html">
-      <div class="doc-title">『無人航空機の飛行の安全に関する教則』（第５版）</div>
-      <div class="doc-desc">002010809.html</div>
-    </a>
-    <a class="doc-card" href="001975917.html">
-      <div class="doc-title">『航空局標準マニュアル01』（令和７年12月26日版）</div>
-      <div class="doc-desc">001975917.html</div>
-    </a>
-    <a class="doc-card" href="001975920.html">
-      <div class="doc-title">『航空局標準マニュアル02』（令和７年12月26日版）</div>
-      <div class="doc-desc">001975920.html</div>
-    </a>
-    <a class="doc-card" href="mlit_koku_structure.html">
-      <div class="doc-title">国土交通省 航空局ウェブサイト (mlit.go.jp/koku/) サイト構造・内容一覧 ( 2026 年 7 月 14 日収集 )</div>
-      <div class="doc-desc">mlit_koku_structure.html</div>
-    </a>
-    <a class="doc-card" href="https://morihrkz.github.io/drone-flight-plan/">
-      <div class="doc-title">ドローン運用支援ツール</div>
-      <div class="doc-desc">https://morihrkz.github.io/drone-flight-plan/</div>
-    </a>
-    <a class="doc-card" href="https://morihrkz.github.io/library/">
-      <div class="doc-title">書庫</div>
-      <div class="doc-desc">https://morihrkz.github.io/library/</div>
-    </a>
-  </div>
-
-</div>
+<ul class="cards">
+<li class="card">
+<a href="002010809.html">『無人航空機の飛行の安全に関する教則』（第５版）</a>
+<p>002010809.html</p>
+</li>
+<li class="card">
+<a href="001975917.html">『航空局標準マニュアル01』（令和７年12月26日版）</a>
+<p>001975917.html</p>
+</li>
+<li class="card">
+<a href="001975920.html">『航空局標準マニュアル02』（令和７年12月26日版）</a>
+<p>001975920.html</p>
+</li>
+<li class="card">
+<a href="mlit_koku_structure.html">国土交通省 航空局ウェブサイト (mlit.go.jp/koku/) サイト構造・内容一覧 ( 2026 年 7 月 14 日収集 )</a>
+<p>mlit_koku_structure.html</p>
+</li>
+<li class="card">
+<a href="https://morihrkz.github.io/drone-flight-plan/">ドローン運用支援ツール</a>
+<p>https://morihrkz.github.io/drone-flight-plan/</p>
+</li>
+</ul>
+</main>
 
 </body>
 </html>
