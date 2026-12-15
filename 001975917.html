@@ -2,607 +2,503 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#00205b">
 <title>航空局標準マニュアル01</title>
 <style>
-  :root{
-    --accent:#25364A; --accent-light:#EEF2E4; --border:#C8CEC0; --text:#2D3325;
-    --muted:#72786B; --label:#3A4032; --bg:#F5F3EC; --white:#fff; --radius:8px;
-  }
-  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-  body{
-    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",Meiryo,sans-serif;
-    background:var(--bg);color:var(--text);font-size:15px;line-height:1.8;min-height:100vh;
-    -webkit-text-size-adjust:100%;
-  }
-  .sticky-zone{position:sticky;top:0;z-index:100;}
-  .site-header{background:var(--accent);color:#fff;padding:5px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
-  .site-header h1{font-size:14px;font-weight:700;letter-spacing:.03em;}
-  .site-header a.home{color:rgba(255,255,255,.85);text-decoration:none;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.12);white-space:nowrap;}
-  .site-header a.home:hover{color:#fff;background:rgba(255,255,255,.22);}
-  .breadcrumb{
-    display:flex;align-items:center;gap:6px;background:var(--white);border-bottom:1px solid var(--border);
-    padding:5px 20px;min-height:28px;font-size:12px;overflow:hidden;
-  }
-  .crumb{
-    font:inherit;background:none;border:none;cursor:pointer;color:var(--accent);padding:0;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1000 auto;min-width:2.2em;text-align:left;
-  }
-  .crumb:hover{text-decoration:underline;}
-  .crumb:last-child{flex:0 1 auto;min-width:0;color:var(--label);font-weight:700;}
-  .crumb-sep{flex-shrink:0;color:var(--muted);}
-  .container{max-width:900px;margin:0 auto;padding:24px 16px 80px;}
-  .doc-meta{font-size:13px;color:var(--muted);margin:0 0 14px;}
-  .hint{font-size:12px;color:var(--muted);margin:0 2px 10px;}
-  .controls{display:flex;gap:10px;margin-left:auto;}
-  .controls button{
-    font:inherit;font-size:11px;font-weight:700;color:var(--accent);background:var(--white);
-    border:1px solid var(--border);border-radius:999px;padding:2px 14px;cursor:pointer;
-  }
-  .controls button:hover{background:var(--accent-light);}
-  .ch-head,.sec-head,.item-head{scroll-margin-top:calc(var(--sticky-h,64px) + 6px);}
-  .chapter{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;}
-  .ch-head{
-    width:100%;text-align:left;background:transparent;color:var(--accent);border:none;cursor:pointer;
-    font:inherit;font-weight:700;font-size:16px;letter-spacing:.02em;padding:15px 18px;
-    display:flex;align-items:center;gap:10px;min-height:52px;
-  }
-  .ch-head:hover{color:#3a5168;}
-  .ch-head::before{content:"\25B6";font-size:.72em;line-height:1;color:var(--muted);flex-shrink:0;}
-  .ch-head[aria-expanded="true"]::before{content:"\25BC";color:var(--accent);}
-  .ch-head:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px;}
-  .ch-body{display:none;padding:6px 16px 16px;}
-  .ch-head[aria-expanded="true"]+.ch-body{display:block;}
-  .section{border-top:1px solid var(--border);}
-  .section:first-child{border-top:none;}
-  .sec-head{
-    width:100%;text-align:left;background:transparent;color:var(--accent);border:none;cursor:pointer;
-    font:inherit;font-weight:700;font-size:15px;padding:13px 4px;display:flex;align-items:center;gap:9px;min-height:46px;
-  }
-  .sec-head:hover{color:#3a5168;}
-  .sec-head::before{content:"\25B6";font-size:.7em;line-height:1;color:var(--muted);flex-shrink:0;}
-  .sec-head[aria-expanded="true"]::before{content:"\25BC";color:var(--accent);}
-  .sec-head:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px;}
-  .sec-body{display:none;padding:2px 4px 16px;}
-  .sec-head[aria-expanded="true"]+.sec-body{display:block;}
-  .item{margin:10px 0 0;}
-  .item:first-child{margin-top:4px;}
-  .item-head{
-    width:100%;text-align:left;background:transparent;color:var(--label);border:none;cursor:pointer;
-    font:inherit;font-weight:700;font-size:14.5px;padding:8px 4px 8px 12px;display:flex;align-items:center;gap:8px;
-    border-bottom:1px solid var(--border);min-height:40px;
-  }
-  .item-head:hover{color:#3a5168;}
-  .item-head::before{content:"\25B6";font-size:.62em;line-height:1;color:var(--muted);flex-shrink:0;}
-  .item-head[aria-expanded="true"]::before{content:"\25BC";color:var(--accent);}
-  .item-head:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px;}
-  .item-body{display:none;padding:6px 4px 14px 20px;}
-  .item-head[aria-expanded="true"]+.item-body{display:block;}
-  .pp{margin:8px 0;text-indent:1em;}
-  .cover-line{margin:6px 0;}
-  .table-wrap{overflow-x:auto;margin:12px 0;}
-  table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:320px;}
-  th,td{border:1px solid var(--border);padding:7px 9px;text-align:left;vertical-align:top;}
-  th{background:var(--accent-light);color:var(--label);font-weight:700;}
-  ul{list-style:none;margin:6px 0;}
-  li{margin:4px 0;}
 
-  @media (max-width:560px){
-    body{font-size:14px;}
-    .site-header{padding:4px 14px;gap:8px;}
-    .site-header h1{font-size:12.5px;}
-    .controls{gap:8px;}
-    .controls button{font-size:10px;padding:2px 10px;}
-    .breadcrumb{padding:4px 14px;min-height:24px;font-size:11px;}
-    .ch-head{font-size:15px;padding:14px 14px;}
-    .sec-head{font-size:14px;}
-    .item-head{font-size:13.5px;padding:7px 4px 7px 10px;}
-    .container{padding:18px 12px 70px;}
-    table{font-size:12.5px;}
+  /* html-article-style の意匠。配色は、読みやすさ重視の紺の配色( readable-navy-html-style )から引き継いだ値で、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 引き継いだ配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
   }
-  @media print{
-    body{background:#fff;font-size:11pt;}
-    .sticky-zone{position:static;}
-    .site-header{background:#fff;color:#000;border-bottom:2px solid #000;}
-    .breadcrumb{display:none;}
-    .site-header h1{color:#000;}
-    .controls,.hint{display:none;}
-    .chapter{border:none;border-top:1.5px solid #000;border-radius:0;}
-    .ch-body,.sec-body,.item-body{display:block !important;}
-    .ch-head,.sec-head,.item-head{color:#000;cursor:default;}
-    .ch-head::before,.sec-head::before,.item-head::before{content:"";}
-    .table-wrap{overflow:visible;}
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
   }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
+  /* 見出し */
+  h1, h2, h3 { overflow-wrap: anywhere; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表(カードの中の表のように見せる) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
+  th { background: var(--box); font-weight: 700; }
+  td + td, th + th, th + td { border-left: 1px solid var(--line); }
+  tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
+  .box strong { color: var(--accent); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
+  .caution::before { content: "▲ 留意事項"; }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
+  }
+
+  /* この文書だけの追加(変数と rem ・ em だけで書く) : 項目(h4)、表紙の行、中黒の箇条書き、前付の目次 */
+  h4 {
+    display: flex; align-items: baseline; gap: .7em;
+    margin: 2.2em 0 .5em; padding: .2em 0 .2em .8em;
+    font-size: 1.15rem; line-height: 1.5; overflow-wrap: anywhere;
+    border-left: 5px solid var(--accent);
+    scroll-margin-top: 20px;
+  }
+  h4 .ntag { height: auto; min-width: 0; padding: .15em .5em; font-size: .8rem; border-width: 1.5px; }
+  h3 + h4 { margin-top: 1.4em; }
+  .cover { margin: .4em 0; }
+  .cover-c { text-align: center; }
+  .cover-r { text-align: right; }
+  ul.plain { list-style: none; margin: .4em 0 1em; padding-left: .5em; }
+  ul.plain li { margin: .35em 0; padding-left: 1em; text-indent: -1em; }
+  /* 前付は章の番号を持たないので、目次の番号の記号を出さず、連番にも数えない */
+  nav.toc > ol > li.front { counter-increment: none; }
+  nav.toc > ol > li.front > a::before { display: none; }
 </style>
 </head>
 <body>
-
-<div class="sticky-zone">
-<header class="site-header">
-  <a class="home" href="index.html">← ホーム</a>
-  <h1>航空局標準マニュアル01</h1>
-  <div class="controls">
-    <button type="button" id="expand-all">すべて展開</button>
-    <button type="button" id="collapse-all">すべて折りたたむ</button>
-  </div>
-</header>
-<nav class="breadcrumb" id="breadcrumb" aria-label="現在位置"></nav>
-</div>
-
-<div class="container">
-
-  <p class="doc-meta">出典 : 国土交通省『航空局標準マニュアル01』（令和7年12月26日版）を単一 HTML に変換したもの。目次は除く。</p>
-
-  <p class="hint">▶ をタップすると展開します。同じ階層では一つ開くと他は閉じます(「すべて展開」時を除く)。</p>
-
-    <div class="chapter">
-      <button type="button" class="ch-head" aria-expanded="false">表紙</button>
-      <div class="ch-body">
-        <p class="cover-line" style="text-align: center;">無人航空機飛行マニュアル</p>
-        <p class="cover-line" style="text-align: center;">(空港等周辺・150m 以上・DID・夜間・目視外・30m・催し・危険物・物件投下)</p>
-        <p class="cover-line" style="text-align: center;">場所を特定した申請について適用</p>
-        <p class="cover-line" style="text-align: right;">運航者名：</p>
-        <p class="cover-line" style="text-align: right;">国土交通省航空局標準マニュアル①（令和7年12月26日版）</p>
-      </div>
-    </div>
-    <div class="chapter">
-      <button type="button" class="ch-head" aria-expanded="false">本マニュアルについて</button>
-      <div class="ch-body">
-        <p class="pp">本マニュアルは、航空法に基づく許可及び承認を受けて無人航空機を飛行させる際に必要となる手順等を記載するものである。</p>
-        <p class="pp">本マニュアルに記載される手順等は、無人航空機の安全な飛行を確保するために少なくとも必要と考えられるものであり、運航者は、本マニュアルの遵守に加え、使用する機体の機能及び性能を十分に理解し、飛行の方法及び場所に応じて生じるおそれがある飛行のリスクを事前に検証した上で、追加的な安全上の措置を講じるなど、無人航空機の飛行の安全に万全を期さなければならない。</p>
-      </div>
-    </div>
-    <div class="chapter">
-      <button type="button" class="ch-head" aria-expanded="false">１．無人航空機の点検・整備</button>
-      <div class="ch-body">
-        <div class="section">
-          <button type="button" class="sec-head" aria-expanded="false">１－１ 機体の点検・整備の方法</button>
-          <div class="sec-body">
-            <p class="pp">  「無人航空機の飛行日誌の取扱要領」に基づき、日常点検の項目を以下のとおりとし、機体の点検・整備を実施する。</p>
-            <div class="item">
-              <button type="button" class="item-head" aria-expanded="false">（１） 飛行前の点検</button>
-              <div class="item-body">
-                <p class="pp">飛行前には、以下の点について機体の点検を行う。</p>
-                <ul>
-                  <li>・各機器は確実に取り付けられているか（ネジ等の脱落やゆるみ等）</li>
-                  <li>・発動機やモーターに異音はないか</li>
-                  <li>・機体（プロペラ、フレーム等）に損傷やゆがみはないか</li>
-                  <li>・燃料の搭載量又はバッテリーの充電量は十分か</li>
-                  <li>・通信系統、推進系統、電源系統及び自動制御系統は正常に作動するか</li>
-                </ul>
-              </div>
-            </div>
-            <div class="item">
-              <button type="button" class="item-head" aria-expanded="false">（２） 飛行後の点検</button>
-              <div class="item-body">
-                <p class="pp">飛行後には、以下の点について機体の点検を行う。</p>
-                <ul>
-                  <li>・機体にゴミ等の付着はないか</li>
-                  <li>・各機器は確実に取り付けられているか（ネジ等の脱落やゆるみ等）</li>
-                  <li>・機体（プロペラ、フレーム等）に損傷やゆがみはないか</li>
-                  <li>・各機器の異常な発熱はないか</li>
-                </ul>
-              </div>
-            </div>
-            <div class="item">
-              <button type="button" class="item-head" aria-expanded="false">（３） ２０時間の飛行毎に、以下の事項について無人航空機の点検を実施する。</button>
-              <div class="item-body">
-                <ul>
-                  <li>・交換の必要な部品はあるか</li>
-                  <li>・各機器は確実に取り付けられているか（ネジの脱落やゆるみ等）</li>
-                  <li>・機体（プロペラ、フレーム等）に損傷やゆがみはないか</li>
-                  <li>・通信系統、推進系統、電源系統及び自動制御系統は正常に作動するか</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="section">
-          <button type="button" class="sec-head" aria-expanded="false">１－２ 点検・整備記録の作成</button>
-          <div class="sec-body">
-            <p class="pp">   １－１（１）～（３）に定める飛行の前後及び２０時間の飛行毎に無人航空機の点検・整備を行った際には、「無人航空機の飛行日誌の取扱要領」に従い、点検・整備記録を作成し管理する。</p>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="chapter">
-      <button type="button" class="ch-head" aria-expanded="false">２．無人航空機を飛行させる者の訓練及び遵守事項</button>
-      <div class="ch-body">
-        <div class="section">
-          <button type="button" class="sec-head" aria-expanded="false">２－１ 無人航空機を飛行させる者の訓練</button>
-          <div class="sec-body">
-            <div class="item">
-              <button type="button" class="item-head" aria-expanded="false">（１） 基本的な操縦技量の習得</button>
-              <div class="item-body">
-                <p class="pp">   プロポの操作に慣れるため、以下の内容の操作が容易にできるようになるまで10時間以上の操縦練習を実施する。なお、操縦練習の際には、十分な経験を有する者の監督の下に行うものとする。訓練場所は許可等が不要な場所又は訓練のために許可等を受けた場所で行う。</p>
-                <div class="table-wrap">
-                  <table>
-                    <tr>
-                      <th>項 目</th>
-                      <th>内 容</th>
-                    </tr>
-                    <tr>
-                      <td>離着陸</td>
-                      <td>操縦者から３ｍ離れた位置で、３ｍの高さまで離陸し、指定の範囲内に着陸すること。この飛行を５回連続して安定して行うことができること。</td>
-                    </tr>
-                    <tr>
-                      <td>ホバリング</td>
-                      <td>飛行させる者の目線の高さにおいて、一定時間の間、ホバリングにより指定された範囲内（半径１ｍの範囲内）にとどまることができること。</td>
-                    </tr>
-                    <tr>
-                      <td>左右方向の移動</td>
-                      <td>指定された離陸地点から、左右方向に２０ｍ離れた着陸地点に移動し、着陸することができること。この飛行を５回連続して安定して行うことができること。</td>
-                    </tr>
-                    <tr>
-                      <td>前後方向の移動</td>
-                      <td>指定された離陸地点から、前後方向に２０ｍ離れた着陸地点に移動し、着陸することができること。この飛行を５回連続して安定して行うことができること。</td>
-                    </tr>
-                    <tr>
-                      <td>水平面内での飛行</td>
-                      <td>一定の高さを維持したまま、指定された地点を順番に移動することができること。この飛行を５回連続して安定して行うことができること。</td>
-                    </tr>
-                  </table>
-                </div>
-              </div>
-            </div>
-            <div class="item">
-              <button type="button" class="item-head" aria-expanded="false">（２） 業務を実施するために必要な操縦技量の習得</button>
-              <div class="item-body">
-                <p class="pp">   基礎的な操縦技量を習得した上で、以下の内容の操作が可能となるよう操縦練習を実施する。訓練場所は許可等が不要な場所又は訓練のために許可等を受けた場所で行う。</p>
-                <div class="table-wrap">
-                  <table>
-                    <tr>
-                      <th>項 目</th>
-                      <th>内 容</th>
-                    </tr>
-                    <tr>
-                      <td>対面飛行</td>
-                      <td>対面飛行により、左右方向の移動、前後方向の移動、水平面内での飛行を円滑に実施できるようにすること。</td>
-                    </tr>
-                    <tr>
-                      <td>飛行の組合</td>
-                      <td>操縦者から１０ｍ離れた地点で、水平飛行と上昇・下降を組み合わせて飛行を５回連続して安定して行うことができること。</td>
-                    </tr>
-                    <tr>
-                      <td>８の字飛行</td>
-                      <td>８の字飛行を５回連続して安定して行うことができること。</td>
-                    </tr>
-                  </table>
-                </div>
-              </div>
-            </div>
-            <div class="item">
-              <button type="button" class="item-head" aria-expanded="false">（３） 操縦技量の維持</button>
-              <div class="item-body">
-                <p class="pp">   （１），（２）で定めた操縦技量を維持するため、定期的に操縦練習を行う。訓練場所は許可等が不要な場所又は訓練のために許可等を受けた場所で行う。</p>
-              </div>
-            </div>
-            <div class="item">
-              <button type="button" class="item-head" aria-expanded="false">（４） 夜間における操縦練習</button>
-              <div class="item-body">
-                <p class="pp">   夜間においても、（２）に掲げる操作が安定して行えるよう、訓練のために許可等を受けた場所又は屋内にて練習を行う。</p>
-              </div>
-            </div>
-            <div class="item">
-              <button type="button" class="item-head" aria-expanded="false">（５） 目視外飛行（補助者あり）における操縦練習</button>
-              <div class="item-body">
-                <p class="pp">   目視外飛行（補助者あり）においても、（２）に掲げる操作が安定して行えるよう、訓練のために許可等を受けた場所又は屋内にて練習を行う。</p>
-              </div>
-            </div>
-            <div class="item">
-              <button type="button" class="item-head" aria-expanded="false">（６） 目視外飛行（補助者なし）における操縦練習</button>
-              <div class="item-body">
-                <p class="pp">   （５）の操縦練習に加え、遠隔からの異常状態の把握、状況に応じた適切な判断及びこれに基づく操作等に関し、座学・実技による教育訓練を少なくとも10 時間以上受ける。</p>
-              </div>
-            </div>
-            <div class="item">
-              <button type="button" class="item-head" aria-expanded="false">（７） 物件投下のための操縦練習</button>
-              <div class="item-body">
-                <p class="pp">   物件投下の前後で安定した機体の姿勢制御が行えるよう、また、５回以上の物件投下の実績を積むため、訓練のために許可等を受けた場所又は屋内にて練習を行う。</p>
-              </div>
-            </div>
-            <div class="item">
-              <button type="button" class="item-head" aria-expanded="false">（８） 無人航空機操縦者技能証明の保有者</button>
-              <div class="item-body">
-                <p class="pp">   現に有効な無人航空機操縦者技能証明（飛行にあたって必要な限定解除を受けたもの。）の保有者は、操縦技量の維持に努めるものとし、その知識及び能力が適切に確保されている場合にあっては、（１）、（２）及び（４）から（６）の操縦練習を省略することができる。</p>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="section">
-          <button type="button" class="sec-head" aria-expanded="false">２－２ 飛行記録の作成</button>
-          <div class="sec-body">
-            <p class="pp">   無人航空機を飛行させた際には、「無人航空機の飛行日誌の取扱要領」に従い、飛行記録を作成し管理する。</p>
-          </div>
-        </div>
-        <div class="section">
-          <button type="button" class="sec-head" aria-expanded="false">２－３ 無人航空機を飛行させる者が遵守しなければならない事項</button>
-          <div class="sec-body">
-            <p class="pp">（１）第三者に対する危害を防止するため、第三者の上空で無人航空機を飛行させない。</p>
-            <p class="pp">（２）飛行前に、気象、機体の状況及び飛行経路について、安全に飛行できる状態であること、飛行させる場所が緊急用務空域に指定されていないことを確認する。</p>
-            <p class="pp">（３）５ｍ／ｓ以上の突風が発生するなど、無人航空機を安全に飛行させることができなくなるような不測の事態が発生した場合には即時に飛行を中止する。ただし、５ｍ／ｓ以上の突風で飛行可能であることを、製造者等が定める取扱説明書等にて確認している場合は、その条件による。</p>
-            <p class="pp">（４）多数の者が集合する場所の上空を飛行することが判明した場合には即時に飛行を中止する（承認を受けて催し場所の上空を飛行する場合を除く）。</p>
-            <p class="pp">（５）アルコール又は薬物の影響により、無人航空機を正常に飛行させることができないおそれがある間は、飛行させない。</p>
-            <p class="pp">（６）飛行の危険を生じるおそれがある区域の上空での飛行は行わない。</p>
-            <p class="pp">（７）飛行前に、航行中の航空機を確認した場合には、飛行させない。</p>
-            <p class="pp">（８）飛行前に、飛行中の他の無人航空機を確認した場合には、飛行日時、飛行経路、飛行高度等について、他の無人航空機を飛行させる者と調整を行う。</p>
-            <p class="pp">（９）飛行中に、航行中の航空機を確認した場合には、着陸させるなど接近又は衝突を回避させる。</p>
-            <p class="pp">（10）飛行中に、飛行中の他の無人航空機を確認した場合には、当該無人航空機との間に安全な間隔を確保して飛行させる。その他衝突のおそれがあると認められる場合は、着陸させるなど接近又は衝突を回避させ、飛行日時、飛行経路、飛行高度等について、他の無人航空機を飛行させる者と調整を行う。</p>
-            <p class="pp">（11）不必要な低空飛行、高調音を発する飛行、急降下など、他人に迷惑を及ぼすような飛行を行わない。</p>
-            <p class="pp">（12）物件のつり下げ又は曳航は行う場合は、飛行距離及び高度の限界値を設定して不必要な飛行を行わないようにし、突風や電波障害等の不測の事態を考慮して当該場所の付近（近隣）の第三者や物件への影響を予め現地で確認・評価し、補助者の増員等を行う。</p>
-            <p class="pp">（13）十分な視程が確保できない雲や霧の中では飛行させない。</p>
-            <p class="pp">（14）「無人航空機の飛行日誌の取扱要領」に従い、定期的に機体の点検・整備を行うとともに、点検・整備記録を作成する。</p>
-            <p class="pp">（15）「無人航空機の飛行計画の通報要領」に従い、あらかじめドローン情報基盤システム（飛行計画通報機能）を用いて飛行計画を通報する。また、飛行経路に係る他の無人航空機の飛行計画の情報について当該システムを用いて確認する。</p>
-            <p class="pp">（16）「無人航空機の飛行日誌の取扱要領」に従い、飛行の都度、飛行の実績を記録する。</p>
-            <p class="pp">（17）「無人航空機の事故及び重大インシデントの報告要領」に定める事態が発生した場合には、当該要領に基づき、許可等を受けた飛行に関してはこれを許可等した官署に対し、また、許可等を受けていない飛行に関しては飛行経路を管轄する官署に対し、ドローン情報基盤システム（事故等報告機能）を用いて速やかに報告する。</p>
-            <p class="pp">（18）負傷者の救護が必要な事態が発生した場合は、直ちに無人航空機の飛行を中止し、「無人航空機の事故及び重大インシデントの報告要領」に示す救護措置を行う。</p>
-            <p class="pp">（19）飛行の際には、無人航空機を飛行させる者は許可書又は承認書の原本又は写しを携行する。なお、電子データの携帯でも可とする。</p>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="chapter">
-      <button type="button" class="ch-head" aria-expanded="false">３．安全を確保するために必要な体制</button>
-      <div class="ch-body">
-        <div class="section">
-          <button type="button" class="sec-head" aria-expanded="false">３－１ 無人航空機を飛行させる際の基本的な体制</button>
-          <div class="sec-body">
-            <p class="pp">（１）場所の確保・周辺状況を十分に確認し、第三者の上空では飛行させない。万が一、飛行範囲への第三者の立入があった際は、飛行の中止等の措置を行う。</p>
-            <p class="pp">（２）風速５ｍ／ｓ以上の状態では飛行させない。ただし、風速５ｍ／ｓ以上の状態で飛行可能であることを、製造者等が定める取扱説明書等にて確認している場合は、その条件による。</p>
-            <p class="pp">（３）雨の場合や雨になりそうな場合は飛行させない。ただし、雨でも飛行可能であることを、製造者等が定める取扱説明書等にて確認している場合はその限りではない。</p>
-            <p class="pp">（４）十分な視程が確保できない雲や霧の中では飛行させない。</p>
-            <p class="pp">（５）飛行させる際には、安全を確保するために必要な人数の補助者を配置し、相互に安全確認を行う体制をとる。なお、塀やフェンス等を設置することや、第三者の立入りを制限する旨の看板やコーン等を飛行範囲や周辺環境に応じて設置することにより立入管理区画を明示し、第三者の立入りを確実に制限することができる場合は、これを補助者の配置に代えることができる。</p>
-            <p class="pp">（６）補助者は、飛行範囲に第三者が立ち入らないよう注意喚起を行う。</p>
-            <p class="pp">（７）補助者は、飛行経路全体を見渡せる位置において、無人航空機の飛行状況及び周囲の気象状況の変化等を常に監視し、操縦者が安全に飛行させることができるよう必要な助言を行う。</p>
-            <p class="pp">（８）飛行場所付近の人又は物件への影響をあらかじめ現地で確認・評価し、補助員の増員等を行う。</p>
-            <p class="pp">（９）第三者の往来が多い場所や学校、病院、神社仏閣、観光施設などの不特定多数の人が集まる場所の上空やその付近は飛行させない。ただし、当該施設上空の飛行が必要な場合は、飛行経路を当該施設内に限定した上で、一定の広さのある場所を飛行させる等、当該施設の管理者等と安全を確保するために必要な体制について調整を行ったのちに飛行する。また、経路下における第三者の立ち入りについて制限を行い、第三者の立ち入り等が生じた場合は、速やかに飛行を中止するほか、突風などを考慮して当該場所の付近（近隣）の第三者や物件への影響を予め現地で確認・評価し、補助者の増員等を行う。</p>
-            <p class="pp">（10）一般道上空を飛行する場合は、車両及び歩行者の通行がないことを確認できた場合のみとし、万が一車両又は歩行者が飛行範囲に接近又は進入した場合には直ちに飛行を中止する措置をとる。</p>
-            <p class="pp">（11）鉄道上を飛行する場合はその管理者等と調整し、その指示に従い安全が確認できた場合のみとする。万が一車両又は歩行者が飛行範囲に接近又は進入した場合には直ちに飛行を中止する措置をとる。</p>
-            <p class="pp">（12）水上を飛行する場合は、船舶及び遊泳者等の進入が無いことを確認できた場合のみとし、万が一船舶又は遊泳者等が飛行範囲に接近又は進入した場合には直ちに飛行を中止する等の措置をとる。</p>
-            <p class="pp">※３－１に加え、飛行の形態に応じ、３－２から３－９の各項目に記載される必要な体制を適切に実行すること。</p>
-          </div>
-        </div>
-        <div class="section">
-          <button type="button" class="sec-head" aria-expanded="false">３－２ 進入表面等の上空の空域における飛行を行う際の体制</button>
-          <div class="sec-body">
-            <p class="pp">（１）無人航空機を飛行させる際には、空港設置管理者等（空港事務所、空港管理事務所又はヘリポート管理事務所）及び管制機関が配置されている場合は、関係機関（空港事務所、空港出張所又は基地の管制機関）と常に連絡がとれる体制を確保する。なお、予め調整した空港設置管理者等及び関係機関からの条件についても申     請書（様式１）その他参考となる事項に、調整結果として記載する。</p>
-            <p class="pp">（２）予め空港事務所と調整した方法により、飛行を予定する日時、飛行高度（上限、下限）、機体数及び機体諸元などを空港事務所の求めに応じ連絡する。なお、必要に応じ、調整した連絡方法について、別添又は申請書（様式１）その他参考となる事項に記載する。</p>
-            <p class="pp">（３）無人航空機の飛行について、補助者が周囲に周知を行う。</p>
-          </div>
-        </div>
-        <div class="section">
-          <button type="button" class="sec-head" aria-expanded="false">３－３ 進入表面及び転移表面の下の空域並びに敷地上空の空域における飛行を行う際の体制</button>
-          <div class="sec-body">
-            <p class="pp">（１）無人航空機を飛行させる際には、空港設置管理者（空港事務所又は空港管理事務所）と常に連絡がとれる体制を確保する。なお、予め調整した空港設置管理者からの条件についても申請書（様式１）その他参考となる事項に、調整結果として記載する。</p>
-            <p class="pp">（２）無人航空機の飛行について、補助者が周囲に周知を行う。</p>
-            <p class="pp">（３）飛行場所が人口集中地区にあっては、飛行させる無人航空機について、プロペラガードを装備して飛行させる。装備できない場合は、第三者が飛行経路下に入らないように監視及び注意喚起をする補助者を必ず配置し、万が一第三者が飛行経路下に接近又は進入した場合は操縦者に適切に助言を行い、飛行を中止する等適切な安全措置をとる。</p>
-          </div>
-        </div>
-        <div class="section">
-          <button type="button" class="sec-head" aria-expanded="false">３－４ 地表又は水面から150ｍ以上の高さの空域における飛行を行う際の体制</button>
-          <div class="sec-body">
-            <p class="pp">（１）無人航空機を飛行させる際には、関係機関（空港事務所・航空交通管制部）と常に連絡がとれる体制を確保する。なお、予め調整した関係機関からの条件についても申請書（様式１）その他参考となる事項に、調整結果として記載する。</p>
-            <p class="pp">（２）予め空港事務所と調整した方法により、飛行を予定する日時、飛行高度（上限、下限）、機体数及び機体諸元などを空港事務所の求めに応じ連絡する。なお、必要に応じ、調整した連絡方法について、別添又は申請書（様式１）その他参考となる事項に記載する。</p>
-            <p class="pp">（３）無人航空機の飛行について、補助者が周囲に周知を行う。</p>
-          </div>
-        </div>
-        <div class="section">
-          <button type="button" class="sec-head" aria-expanded="false">３－５ 人又は家屋の密集している地域の上空における飛行又は地上又は水上の人又は物件との間に30ｍの距離を保てない飛行を行う際の体制</button>
-          <div class="sec-body">
-            <p class="pp">（１）飛行させる無人航空機について、プロペラガードを装備して飛行させる。装備できない場合は、第三者が飛行経路下に入らないように監視及び注意喚起をする補助者を必ず配置し、万が一第三者が飛行経路下に接近又は進入した場合は操縦者に適切に助言を行い、飛行を中止する等適切な安全措置をとる。３－１（５）に示す飛行範囲への第三者の立入管理措置を行う場合には、補助者の配置に代えることができる。</p>
-            <p class="pp">（２）無人航空機の飛行について、補助者が周囲に周知を行う。</p>
-          </div>
-        </div>
-        <div class="section">
-          <button type="button" class="sec-head" aria-expanded="false">３－６ 催し場所の上空における飛行を行う際の体制</button>
-          <div class="sec-body">
-            <p class="pp">（１）第三者が飛行経路下に入らないように監視及び注意喚起をする補助者を必ず配置し、万が一第三者が飛行経路下に接近又は進入した場合は操縦者に適切に助言を行い、飛行を中止する等適切な安全措置をとる。</p>
-            <p class="pp">（２）無人航空機の飛行について、補助者が周囲に周知を行う。</p>
-            <p class="pp">（３）飛行させる無人航空機について、プロペラガードを装備して飛行させる。</p>
-            <p class="pp">（４）風速５ｍ／ｓ以上の場合には、飛行を行わない。また、飛行速度と風速の和が７ｍ／ｓ以上の状態では飛行させない。</p>
-            <p class="pp">（５）催しの主催者等とあらかじめ調整を行い、以下に示す立入禁止区画を設定し、第三者が当該区画に立ち入らないよう措置する。（あらかじめ調整した催しの主催者等からの条件についても申請書（様式１）その他参考となる事項に、調整結果として記載する。）</p>
-            <div class="table-wrap">
-              <table>
-                <tr>
-                  <th>飛行の高度</th>
-                  <th>立入禁止区画</th>
-                </tr>
-                <tr>
-                  <td>２０ｍ未満</td>
-                  <td>飛行範囲の外周から３０ｍ以内の範囲</td>
-                </tr>
-                <tr>
-                  <td>２０ｍ以上５０ｍ未満</td>
-                  <td>飛行範囲の外周から４０ｍ以内の範囲</td>
-                </tr>
-                <tr>
-                  <td>５０ｍ以上１００ｍ未満</td>
-                  <td>飛行範囲の外周から６０ｍ以内の範囲</td>
-                </tr>
-                <tr>
-                  <td>１００ｍ以上１５０ｍ未満</td>
-                  <td>飛行範囲の外周から７０ｍ以内の範囲</td>
-                </tr>
-              </table>
-            </div>
-          </div>
-        </div>
-        <div class="section">
-          <button type="button" class="sec-head" aria-expanded="false">３－７ 夜間飛行を行う際の体制</button>
-          <div class="sec-body">
-            <p class="pp">（１）夜間飛行においては、目視外飛行は実施せず、機体の向きを視認できる灯火が装備された機体を使用し、機体の灯火が容易に認識できる範囲内での飛行に限定する。</p>
-            <p class="pp">（２）日中、飛行させようとする経路及びその周辺の障害物件等を事前に確認し、適切な飛行経路を選定する。</p>
-            <p class="pp">（３）操縦者は、夜間飛行の訓練を修了した者に限る。</p>
-            <p class="pp">（４）補助者についても、飛行させている無人航空機の特性を十分理解させておくこと。３－１（５）に示す第三者の立入管理措置を行う場合には、補助者の配置に代えることができる。</p>
-            <p class="pp">（５）夜間の離発着場所において車のヘッドライトや撮影用照明機材等で機体離発着場所に十分な照明を確保する。</p>
-          </div>
-        </div>
-        <div class="section">
-          <button type="button" class="sec-head" aria-expanded="false">３－８ 目視外飛行を行う際の体制</button>
-          <div class="sec-body">
-            <p class="pp">（１）飛行の前には、飛行ルート下に第三者がいないことを確認し、双眼鏡等を有する補助者のもと、目視外飛行を実施する。</p>
-            <p class="pp">（２）操縦者は、目視外飛行の訓練を修了した者に限る。</p>
-            <p class="pp">（３）補助者についても、飛行させている無人航空機の特性を十分理解させておくこと。３－１（５）に示す飛行範囲への第三者の立入管理措置を行う場合には、補助者の配置に代えることができる。</p>
-          </div>
-        </div>
-        <div class="section">
-          <button type="button" class="sec-head" aria-expanded="false">３－９ 危険物の輸送を行う際又は物件投下を行う際の体制</button>
-          <div class="sec-body">
-            <p class="pp">（１）３－１に基づき補助者を適切に配置し飛行させる。３－１（５）に示す飛行範囲への第三者の立入管理措置を行う場合には、補助者の配置に代えることができる。</p>
-            <p class="pp">（２）危険物の輸送の場合、危険物の取扱いは、関連法令等に基づき安全に行う。</p>
-            <p class="pp">（３）物件投下の場合、操縦者は、物件投下の訓練を修了した者に限る。</p>
-          </div>
-        </div>
-        <div class="section">
-          <button type="button" class="sec-head" aria-expanded="false">３－１０ 非常時の連絡体制</button>
-          <div class="sec-body">
-            <p class="pp">あらかじめ、飛行の場所を管轄する警察署、消防署等の連絡先を調べ、２－３（17）に掲げる事態が発生した際には、必要に応じて直ちに警察署、消防署、その他必要な機関等へ連絡するとともに、国土交通省ホームページに掲載されている別表：無人航空機による事故等の情報提供先一覧のとおり許可等を行った国土交通省航空局安全部無人航空機安全課、地方航空局保安部運航課又は空港事務所まで報告する。なお、夜間等の執務時間外における報告については、24 時間運用されている空港事務所に電話で連絡を行う。</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-</div>
-
+<main>
+<p class="kicker"><a href="index.html">← ホーム</a></p>
+<h1>航空局標準マニュアル01</h1>
+<div class="meta">出典 : 国土交通省『航空局標準マニュアル01』（令和7年12月26日版）を単一 HTML に変換したもの。目次は除く。</div>
+<nav class="toc" aria-label="目次">
+<p class="toc-title">目次</p>
+<ol>
+<li class="front"><a href="#front1">表紙</a></li>
+<li class="front"><a href="#front2">本マニュアルについて</a></li>
+<li><a href="#sec1">無人航空機の点検・整備</a>
+<ol>
+<li><a href="#sec1-1">機体の点検・整備の方法</a></li>
+<li><a href="#sec1-2">点検・整備記録の作成</a></li>
+</ol>
+</li>
+<li><a href="#sec2">無人航空機を飛行させる者の訓練及び遵守事項</a>
+<ol>
+<li><a href="#sec2-1">無人航空機を飛行させる者の訓練</a></li>
+<li><a href="#sec2-2">飛行記録の作成</a></li>
+<li><a href="#sec2-3">無人航空機を飛行させる者が遵守しなければならない事項</a></li>
+</ol>
+</li>
+<li><a href="#sec3">安全を確保するために必要な体制</a>
+<ol>
+<li><a href="#sec3-1">無人航空機を飛行させる際の基本的な体制</a></li>
+<li><a href="#sec3-2">進入表面等の上空の空域における飛行を行う際の体制</a></li>
+<li><a href="#sec3-3">進入表面及び転移表面の下の空域並びに敷地上空の空域における飛行を行う際の体制</a></li>
+<li><a href="#sec3-4">地表又は水面から150ｍ以上の高さの空域における飛行を行う際の体制</a></li>
+<li><a href="#sec3-5">人又は家屋の密集している地域の上空における飛行又は地上又は水上の人又は物件との間に30ｍの距離を保てない飛行を行う際の体制</a></li>
+<li><a href="#sec3-6">催し場所の上空における飛行を行う際の体制</a></li>
+<li><a href="#sec3-7">夜間飛行を行う際の体制</a></li>
+<li><a href="#sec3-8">目視外飛行を行う際の体制</a></li>
+<li><a href="#sec3-9">危険物の輸送を行う際又は物件投下を行う際の体制</a></li>
+<li><a href="#sec3-10">非常時の連絡体制</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+<h2 id="front1">表紙</h2>
+<p class="cover cover-c">無人航空機飛行マニュアル</p>
+<p class="cover cover-c">(空港等周辺・150m 以上・DID・夜間・目視外・30m・催し・危険物・物件投下)</p>
+<p class="cover cover-c">場所を特定した申請について適用</p>
+<p class="cover cover-r">運航者名：</p>
+<p class="cover cover-r">国土交通省航空局標準マニュアル①（令和7年12月26日版）</p>
+<h2 id="front2">本マニュアルについて</h2>
+<p>本マニュアルは、航空法に基づく許可及び承認を受けて無人航空機を飛行させる際に必要となる手順等を記載するものである。</p>
+<p>本マニュアルに記載される手順等は、無人航空機の安全な飛行を確保するために少なくとも必要と考えられるものであり、運航者は、本マニュアルの遵守に加え、使用する機体の機能及び性能を十分に理解し、飛行の方法及び場所に応じて生じるおそれがある飛行のリスクを事前に検証した上で、追加的な安全上の措置を講じるなど、無人航空機の飛行の安全に万全を期さなければならない。</p>
+<h2 id="sec1"><span class="gtag">１</span>無人航空機の点検・整備</h2>
+<h3 id="sec1-1"><span class="ntag">１－１</span>機体の点検・整備の方法</h3>
+<p>「無人航空機の飛行日誌の取扱要領」に基づき、日常点検の項目を以下のとおりとし、機体の点検・整備を実施する。</p>
+<h4 id="sec1-1-1"><span class="ntag">（１）</span>飛行前の点検</h4>
+<p>飛行前には、以下の点について機体の点検を行う。</p>
+<ul class="plain">
+<li>・各機器は確実に取り付けられているか（ネジ等の脱落やゆるみ等）</li>
+<li>・発動機やモーターに異音はないか</li>
+<li>・機体（プロペラ、フレーム等）に損傷やゆがみはないか</li>
+<li>・燃料の搭載量又はバッテリーの充電量は十分か</li>
+<li>・通信系統、推進系統、電源系統及び自動制御系統は正常に作動するか</li>
+</ul>
+<h4 id="sec1-1-2"><span class="ntag">（２）</span>飛行後の点検</h4>
+<p>飛行後には、以下の点について機体の点検を行う。</p>
+<ul class="plain">
+<li>・機体にゴミ等の付着はないか</li>
+<li>・各機器は確実に取り付けられているか（ネジ等の脱落やゆるみ等）</li>
+<li>・機体（プロペラ、フレーム等）に損傷やゆがみはないか</li>
+<li>・各機器の異常な発熱はないか</li>
+</ul>
+<h4 id="sec1-1-3"><span class="ntag">（３）</span>２０時間の飛行毎に、以下の事項について無人航空機の点検を実施する。</h4>
+<ul class="plain">
+<li>・交換の必要な部品はあるか</li>
+<li>・各機器は確実に取り付けられているか（ネジの脱落やゆるみ等）</li>
+<li>・機体（プロペラ、フレーム等）に損傷やゆがみはないか</li>
+<li>・通信系統、推進系統、電源系統及び自動制御系統は正常に作動するか</li>
+</ul>
+<h3 id="sec1-2"><span class="ntag">１－２</span>点検・整備記録の作成</h3>
+<p>１－１（１）～（３）に定める飛行の前後及び２０時間の飛行毎に無人航空機の点検・整備を行った際には、「無人航空機の飛行日誌の取扱要領」に従い、点検・整備記録を作成し管理する。</p>
+<h2 id="sec2"><span class="gtag">２</span>無人航空機を飛行させる者の訓練及び遵守事項</h2>
+<h3 id="sec2-1"><span class="ntag">２－１</span>無人航空機を飛行させる者の訓練</h3>
+<h4 id="sec2-1-1"><span class="ntag">（１）</span>基本的な操縦技量の習得</h4>
+<p>プロポの操作に慣れるため、以下の内容の操作が容易にできるようになるまで10時間以上の操縦練習を実施する。なお、操縦練習の際には、十分な経験を有する者の監督の下に行うものとする。訓練場所は許可等が不要な場所又は訓練のために許可等を受けた場所で行う。</p>
+<table class="cards">
+<thead><tr><th>項 目</th><th>内 容</th></tr></thead>
+<tbody>
+<tr><td data-label="項 目">離着陸</td><td data-label="内 容">操縦者から３ｍ離れた位置で、３ｍの高さまで離陸し、指定の範囲内に着陸すること。この飛行を５回連続して安定して行うことができること。</td></tr>
+<tr><td data-label="項 目">ホバリング</td><td data-label="内 容">飛行させる者の目線の高さにおいて、一定時間の間、ホバリングにより指定された範囲内（半径１ｍの範囲内）にとどまることができること。</td></tr>
+<tr><td data-label="項 目">左右方向の移動</td><td data-label="内 容">指定された離陸地点から、左右方向に２０ｍ離れた着陸地点に移動し、着陸することができること。この飛行を５回連続して安定して行うことができること。</td></tr>
+<tr><td data-label="項 目">前後方向の移動</td><td data-label="内 容">指定された離陸地点から、前後方向に２０ｍ離れた着陸地点に移動し、着陸することができること。この飛行を５回連続して安定して行うことができること。</td></tr>
+<tr><td data-label="項 目">水平面内での飛行</td><td data-label="内 容">一定の高さを維持したまま、指定された地点を順番に移動することができること。この飛行を５回連続して安定して行うことができること。</td></tr>
+</tbody>
+</table>
+<h4 id="sec2-1-2"><span class="ntag">（２）</span>業務を実施するために必要な操縦技量の習得</h4>
+<p>基礎的な操縦技量を習得した上で、以下の内容の操作が可能となるよう操縦練習を実施する。訓練場所は許可等が不要な場所又は訓練のために許可等を受けた場所で行う。</p>
+<table class="cards">
+<thead><tr><th>項 目</th><th>内 容</th></tr></thead>
+<tbody>
+<tr><td data-label="項 目">対面飛行</td><td data-label="内 容">対面飛行により、左右方向の移動、前後方向の移動、水平面内での飛行を円滑に実施できるようにすること。</td></tr>
+<tr><td data-label="項 目">飛行の組合</td><td data-label="内 容">操縦者から１０ｍ離れた地点で、水平飛行と上昇・下降を組み合わせて飛行を５回連続して安定して行うことができること。</td></tr>
+<tr><td data-label="項 目">８の字飛行</td><td data-label="内 容">８の字飛行を５回連続して安定して行うことができること。</td></tr>
+</tbody>
+</table>
+<h4 id="sec2-1-3"><span class="ntag">（３）</span>操縦技量の維持</h4>
+<p>（１），（２）で定めた操縦技量を維持するため、定期的に操縦練習を行う。訓練場所は許可等が不要な場所又は訓練のために許可等を受けた場所で行う。</p>
+<h4 id="sec2-1-4"><span class="ntag">（４）</span>夜間における操縦練習</h4>
+<p>夜間においても、（２）に掲げる操作が安定して行えるよう、訓練のために許可等を受けた場所又は屋内にて練習を行う。</p>
+<h4 id="sec2-1-5"><span class="ntag">（５）</span>目視外飛行（補助者あり）における操縦練習</h4>
+<p>目視外飛行（補助者あり）においても、（２）に掲げる操作が安定して行えるよう、訓練のために許可等を受けた場所又は屋内にて練習を行う。</p>
+<h4 id="sec2-1-6"><span class="ntag">（６）</span>目視外飛行（補助者なし）における操縦練習</h4>
+<p>（５）の操縦練習に加え、遠隔からの異常状態の把握、状況に応じた適切な判断及びこれに基づく操作等に関し、座学・実技による教育訓練を少なくとも10 時間以上受ける。</p>
+<h4 id="sec2-1-7"><span class="ntag">（７）</span>物件投下のための操縦練習</h4>
+<p>物件投下の前後で安定した機体の姿勢制御が行えるよう、また、５回以上の物件投下の実績を積むため、訓練のために許可等を受けた場所又は屋内にて練習を行う。</p>
+<h4 id="sec2-1-8"><span class="ntag">（８）</span>無人航空機操縦者技能証明の保有者</h4>
+<p>現に有効な無人航空機操縦者技能証明（飛行にあたって必要な限定解除を受けたもの。）の保有者は、操縦技量の維持に努めるものとし、その知識及び能力が適切に確保されている場合にあっては、（１）、（２）及び（４）から（６）の操縦練習を省略することができる。</p>
+<h3 id="sec2-2"><span class="ntag">２－２</span>飛行記録の作成</h3>
+<p>無人航空機を飛行させた際には、「無人航空機の飛行日誌の取扱要領」に従い、飛行記録を作成し管理する。</p>
+<h3 id="sec2-3"><span class="ntag">２－３</span>無人航空機を飛行させる者が遵守しなければならない事項</h3>
+<p>（１）第三者に対する危害を防止するため、第三者の上空で無人航空機を飛行させない。</p>
+<p>（２）飛行前に、気象、機体の状況及び飛行経路について、安全に飛行できる状態であること、飛行させる場所が緊急用務空域に指定されていないことを確認する。</p>
+<p>（３）５ｍ／ｓ以上の突風が発生するなど、無人航空機を安全に飛行させることができなくなるような不測の事態が発生した場合には即時に飛行を中止する。ただし、５ｍ／ｓ以上の突風で飛行可能であることを、製造者等が定める取扱説明書等にて確認している場合は、その条件による。</p>
+<p>（４）多数の者が集合する場所の上空を飛行することが判明した場合には即時に飛行を中止する（承認を受けて催し場所の上空を飛行する場合を除く）。</p>
+<p>（５）アルコール又は薬物の影響により、無人航空機を正常に飛行させることができないおそれがある間は、飛行させない。</p>
+<p>（６）飛行の危険を生じるおそれがある区域の上空での飛行は行わない。</p>
+<p>（７）飛行前に、航行中の航空機を確認した場合には、飛行させない。</p>
+<p>（８）飛行前に、飛行中の他の無人航空機を確認した場合には、飛行日時、飛行経路、飛行高度等について、他の無人航空機を飛行させる者と調整を行う。</p>
+<p>（９）飛行中に、航行中の航空機を確認した場合には、着陸させるなど接近又は衝突を回避させる。</p>
+<p>（10）飛行中に、飛行中の他の無人航空機を確認した場合には、当該無人航空機との間に安全な間隔を確保して飛行させる。その他衝突のおそれがあると認められる場合は、着陸させるなど接近又は衝突を回避させ、飛行日時、飛行経路、飛行高度等について、他の無人航空機を飛行させる者と調整を行う。</p>
+<p>（11）不必要な低空飛行、高調音を発する飛行、急降下など、他人に迷惑を及ぼすような飛行を行わない。</p>
+<p>（12）物件のつり下げ又は曳航は行う場合は、飛行距離及び高度の限界値を設定して不必要な飛行を行わないようにし、突風や電波障害等の不測の事態を考慮して当該場所の付近（近隣）の第三者や物件への影響を予め現地で確認・評価し、補助者の増員等を行う。</p>
+<p>（13）十分な視程が確保できない雲や霧の中では飛行させない。</p>
+<p>（14）「無人航空機の飛行日誌の取扱要領」に従い、定期的に機体の点検・整備を行うとともに、点検・整備記録を作成する。</p>
+<p>（15）「無人航空機の飛行計画の通報要領」に従い、あらかじめドローン情報基盤システム（飛行計画通報機能）を用いて飛行計画を通報する。また、飛行経路に係る他の無人航空機の飛行計画の情報について当該システムを用いて確認する。</p>
+<p>（16）「無人航空機の飛行日誌の取扱要領」に従い、飛行の都度、飛行の実績を記録する。</p>
+<p>（17）「無人航空機の事故及び重大インシデントの報告要領」に定める事態が発生した場合には、当該要領に基づき、許可等を受けた飛行に関してはこれを許可等した官署に対し、また、許可等を受けていない飛行に関しては飛行経路を管轄する官署に対し、ドローン情報基盤システム（事故等報告機能）を用いて速やかに報告する。</p>
+<p>（18）負傷者の救護が必要な事態が発生した場合は、直ちに無人航空機の飛行を中止し、「無人航空機の事故及び重大インシデントの報告要領」に示す救護措置を行う。</p>
+<p>（19）飛行の際には、無人航空機を飛行させる者は許可書又は承認書の原本又は写しを携行する。なお、電子データの携帯でも可とする。</p>
+<h2 id="sec3"><span class="gtag">３</span>安全を確保するために必要な体制</h2>
+<h3 id="sec3-1"><span class="ntag">３－１</span>無人航空機を飛行させる際の基本的な体制</h3>
+<p>（１）場所の確保・周辺状況を十分に確認し、第三者の上空では飛行させない。万が一、飛行範囲への第三者の立入があった際は、飛行の中止等の措置を行う。</p>
+<p>（２）風速５ｍ／ｓ以上の状態では飛行させない。ただし、風速５ｍ／ｓ以上の状態で飛行可能であることを、製造者等が定める取扱説明書等にて確認している場合は、その条件による。</p>
+<p>（３）雨の場合や雨になりそうな場合は飛行させない。ただし、雨でも飛行可能であることを、製造者等が定める取扱説明書等にて確認している場合はその限りではない。</p>
+<p>（４）十分な視程が確保できない雲や霧の中では飛行させない。</p>
+<p>（５）飛行させる際には、安全を確保するために必要な人数の補助者を配置し、相互に安全確認を行う体制をとる。なお、塀やフェンス等を設置することや、第三者の立入りを制限する旨の看板やコーン等を飛行範囲や周辺環境に応じて設置することにより立入管理区画を明示し、第三者の立入りを確実に制限することができる場合は、これを補助者の配置に代えることができる。</p>
+<p>（６）補助者は、飛行範囲に第三者が立ち入らないよう注意喚起を行う。</p>
+<p>（７）補助者は、飛行経路全体を見渡せる位置において、無人航空機の飛行状況及び周囲の気象状況の変化等を常に監視し、操縦者が安全に飛行させることができるよう必要な助言を行う。</p>
+<p>（８）飛行場所付近の人又は物件への影響をあらかじめ現地で確認・評価し、補助員の増員等を行う。</p>
+<p>（９）第三者の往来が多い場所や学校、病院、神社仏閣、観光施設などの不特定多数の人が集まる場所の上空やその付近は飛行させない。ただし、当該施設上空の飛行が必要な場合は、飛行経路を当該施設内に限定した上で、一定の広さのある場所を飛行させる等、当該施設の管理者等と安全を確保するために必要な体制について調整を行ったのちに飛行する。また、経路下における第三者の立ち入りについて制限を行い、第三者の立ち入り等が生じた場合は、速やかに飛行を中止するほか、突風などを考慮して当該場所の付近（近隣）の第三者や物件への影響を予め現地で確認・評価し、補助者の増員等を行う。</p>
+<p>（10）一般道上空を飛行する場合は、車両及び歩行者の通行がないことを確認できた場合のみとし、万が一車両又は歩行者が飛行範囲に接近又は進入した場合には直ちに飛行を中止する措置をとる。</p>
+<p>（11）鉄道上を飛行する場合はその管理者等と調整し、その指示に従い安全が確認できた場合のみとする。万が一車両又は歩行者が飛行範囲に接近又は進入した場合には直ちに飛行を中止する措置をとる。</p>
+<p>（12）水上を飛行する場合は、船舶及び遊泳者等の進入が無いことを確認できた場合のみとし、万が一船舶又は遊泳者等が飛行範囲に接近又は進入した場合には直ちに飛行を中止する等の措置をとる。</p>
+<p>※３－１に加え、飛行の形態に応じ、３－２から３－９の各項目に記載される必要な体制を適切に実行すること。</p>
+<h3 id="sec3-2"><span class="ntag">３－２</span>進入表面等の上空の空域における飛行を行う際の体制</h3>
+<p>（１）無人航空機を飛行させる際には、空港設置管理者等（空港事務所、空港管理事務所又はヘリポート管理事務所）及び管制機関が配置されている場合は、関係機関（空港事務所、空港出張所又は基地の管制機関）と常に連絡がとれる体制を確保する。なお、予め調整した空港設置管理者等及び関係機関からの条件についても申     請書（様式１）その他参考となる事項に、調整結果として記載する。</p>
+<p>（２）予め空港事務所と調整した方法により、飛行を予定する日時、飛行高度（上限、下限）、機体数及び機体諸元などを空港事務所の求めに応じ連絡する。なお、必要に応じ、調整した連絡方法について、別添又は申請書（様式１）その他参考となる事項に記載する。</p>
+<p>（３）無人航空機の飛行について、補助者が周囲に周知を行う。</p>
+<h3 id="sec3-3"><span class="ntag">３－３</span>進入表面及び転移表面の下の空域並びに敷地上空の空域における飛行を行う際の体制</h3>
+<p>（１）無人航空機を飛行させる際には、空港設置管理者（空港事務所又は空港管理事務所）と常に連絡がとれる体制を確保する。なお、予め調整した空港設置管理者からの条件についても申請書（様式１）その他参考となる事項に、調整結果として記載する。</p>
+<p>（２）無人航空機の飛行について、補助者が周囲に周知を行う。</p>
+<p>（３）飛行場所が人口集中地区にあっては、飛行させる無人航空機について、プロペラガードを装備して飛行させる。装備できない場合は、第三者が飛行経路下に入らないように監視及び注意喚起をする補助者を必ず配置し、万が一第三者が飛行経路下に接近又は進入した場合は操縦者に適切に助言を行い、飛行を中止する等適切な安全措置をとる。</p>
+<h3 id="sec3-4"><span class="ntag">３－４</span>地表又は水面から150ｍ以上の高さの空域における飛行を行う際の体制</h3>
+<p>（１）無人航空機を飛行させる際には、関係機関（空港事務所・航空交通管制部）と常に連絡がとれる体制を確保する。なお、予め調整した関係機関からの条件についても申請書（様式１）その他参考となる事項に、調整結果として記載する。</p>
+<p>（２）予め空港事務所と調整した方法により、飛行を予定する日時、飛行高度（上限、下限）、機体数及び機体諸元などを空港事務所の求めに応じ連絡する。なお、必要に応じ、調整した連絡方法について、別添又は申請書（様式１）その他参考となる事項に記載する。</p>
+<p>（３）無人航空機の飛行について、補助者が周囲に周知を行う。</p>
+<h3 id="sec3-5"><span class="ntag">３－５</span>人又は家屋の密集している地域の上空における飛行又は地上又は水上の人又は物件との間に30ｍの距離を保てない飛行を行う際の体制</h3>
+<p>（１）飛行させる無人航空機について、プロペラガードを装備して飛行させる。装備できない場合は、第三者が飛行経路下に入らないように監視及び注意喚起をする補助者を必ず配置し、万が一第三者が飛行経路下に接近又は進入した場合は操縦者に適切に助言を行い、飛行を中止する等適切な安全措置をとる。３－１（５）に示す飛行範囲への第三者の立入管理措置を行う場合には、補助者の配置に代えることができる。</p>
+<p>（２）無人航空機の飛行について、補助者が周囲に周知を行う。</p>
+<h3 id="sec3-6"><span class="ntag">３－６</span>催し場所の上空における飛行を行う際の体制</h3>
+<p>（１）第三者が飛行経路下に入らないように監視及び注意喚起をする補助者を必ず配置し、万が一第三者が飛行経路下に接近又は進入した場合は操縦者に適切に助言を行い、飛行を中止する等適切な安全措置をとる。</p>
+<p>（２）無人航空機の飛行について、補助者が周囲に周知を行う。</p>
+<p>（３）飛行させる無人航空機について、プロペラガードを装備して飛行させる。</p>
+<p>（４）風速５ｍ／ｓ以上の場合には、飛行を行わない。また、飛行速度と風速の和が７ｍ／ｓ以上の状態では飛行させない。</p>
+<p>（５）催しの主催者等とあらかじめ調整を行い、以下に示す立入禁止区画を設定し、第三者が当該区画に立ち入らないよう措置する。（あらかじめ調整した催しの主催者等からの条件についても申請書（様式１）その他参考となる事項に、調整結果として記載する。）</p>
+<table class="cards">
+<thead><tr><th>飛行の高度</th><th>立入禁止区画</th></tr></thead>
+<tbody>
+<tr><td data-label="飛行の高度">２０ｍ未満</td><td data-label="立入禁止区画">飛行範囲の外周から３０ｍ以内の範囲</td></tr>
+<tr><td data-label="飛行の高度">２０ｍ以上５０ｍ未満</td><td data-label="立入禁止区画">飛行範囲の外周から４０ｍ以内の範囲</td></tr>
+<tr><td data-label="飛行の高度">５０ｍ以上１００ｍ未満</td><td data-label="立入禁止区画">飛行範囲の外周から６０ｍ以内の範囲</td></tr>
+<tr><td data-label="飛行の高度">１００ｍ以上１５０ｍ未満</td><td data-label="立入禁止区画">飛行範囲の外周から７０ｍ以内の範囲</td></tr>
+</tbody>
+</table>
+<h3 id="sec3-7"><span class="ntag">３－７</span>夜間飛行を行う際の体制</h3>
+<p>（１）夜間飛行においては、目視外飛行は実施せず、機体の向きを視認できる灯火が装備された機体を使用し、機体の灯火が容易に認識できる範囲内での飛行に限定する。</p>
+<p>（２）日中、飛行させようとする経路及びその周辺の障害物件等を事前に確認し、適切な飛行経路を選定する。</p>
+<p>（３）操縦者は、夜間飛行の訓練を修了した者に限る。</p>
+<p>（４）補助者についても、飛行させている無人航空機の特性を十分理解させておくこと。３－１（５）に示す第三者の立入管理措置を行う場合には、補助者の配置に代えることができる。</p>
+<p>（５）夜間の離発着場所において車のヘッドライトや撮影用照明機材等で機体離発着場所に十分な照明を確保する。</p>
+<h3 id="sec3-8"><span class="ntag">３－８</span>目視外飛行を行う際の体制</h3>
+<p>（１）飛行の前には、飛行ルート下に第三者がいないことを確認し、双眼鏡等を有する補助者のもと、目視外飛行を実施する。</p>
+<p>（２）操縦者は、目視外飛行の訓練を修了した者に限る。</p>
+<p>（３）補助者についても、飛行させている無人航空機の特性を十分理解させておくこと。３－１（５）に示す飛行範囲への第三者の立入管理措置を行う場合には、補助者の配置に代えることができる。</p>
+<h3 id="sec3-9"><span class="ntag">３－９</span>危険物の輸送を行う際又は物件投下を行う際の体制</h3>
+<p>（１）３－１に基づき補助者を適切に配置し飛行させる。３－１（５）に示す飛行範囲への第三者の立入管理措置を行う場合には、補助者の配置に代えることができる。</p>
+<p>（２）危険物の輸送の場合、危険物の取扱いは、関連法令等に基づき安全に行う。</p>
+<p>（３）物件投下の場合、操縦者は、物件投下の訓練を修了した者に限る。</p>
+<h3 id="sec3-10"><span class="ntag">３－１０</span>非常時の連絡体制</h3>
+<p>あらかじめ、飛行の場所を管轄する警察署、消防署等の連絡先を調べ、２－３（17）に掲げる事態が発生した際には、必要に応じて直ちに警察署、消防署、その他必要な機関等へ連絡するとともに、国土交通省ホームページに掲載されている別表：無人航空機による事故等の情報提供先一覧のとおり許可等を行った国土交通省航空局安全部無人航空機安全課、地方航空局保安部運航課又は空港事務所まで報告する。なお、夜間等の執務時間外における報告については、24 時間運用されている空港事務所に電話で連絡を行う。</p>
+</main>
 <script>
-(function(){
-  "use strict";
-  var stickyZone = document.querySelector(".sticky-zone");
-  function updateStickyOffset(){
-    document.documentElement.style.setProperty("--sticky-h", stickyZone.offsetHeight + "px");
-  }
-  updateStickyOffset();
-  function closeItem(head){
-    head.setAttribute("aria-expanded","false");
-  }
-  function closeSection(head){
-    head.setAttribute("aria-expanded","false");
-    var body = head.nextElementSibling;
-    if(body){
-      body.querySelectorAll(".item-head").forEach(closeItem);
-    }
-  }
-  function closeChapter(head){
-    head.setAttribute("aria-expanded","false");
-    var body = head.nextElementSibling;
-    if(body){
-      body.querySelectorAll(".sec-head").forEach(closeSection);
-    }
-  }
-  function toggleChapter(head){
-    var willOpen = head.getAttribute("aria-expanded") !== "true";
-    if(willOpen){
-      document.querySelectorAll(".ch-head").forEach(closeChapter);
-      head.setAttribute("aria-expanded","true");
-    }else{
-      closeChapter(head);
-    }
-  }
-  function toggleSection(head){
-    var willOpen = head.getAttribute("aria-expanded") !== "true";
-    if(willOpen){
-      var chBody = head.closest(".ch-body");
-      if(chBody){
-        chBody.querySelectorAll(".sec-head").forEach(closeSection);
-      }
-      head.setAttribute("aria-expanded","true");
-    }else{
-      closeSection(head);
-    }
-  }
-  function toggleItem(head){
-    var willOpen = head.getAttribute("aria-expanded") !== "true";
-    if(willOpen){
-      var secBody = head.closest(".sec-body");
-      if(secBody){
-        secBody.querySelectorAll(".item-head").forEach(closeItem);
-      }
-      head.setAttribute("aria-expanded","true");
-    }else{
-      closeItem(head);
-    }
-  }
-  document.querySelectorAll(".ch-head").forEach(function(btn){
-    btn.addEventListener("click", function(){ toggleChapter(btn); });
-  });
-  document.querySelectorAll(".sec-head").forEach(function(btn){
-    btn.addEventListener("click", function(){ toggleSection(btn); });
-  });
-  document.querySelectorAll(".item-head").forEach(function(btn){
-    btn.addEventListener("click", function(){ toggleItem(btn); });
-  });
-  document.getElementById("expand-all").addEventListener("click", function(){
-    document.querySelectorAll(".ch-head,.sec-head,.item-head").forEach(function(b){
-      b.setAttribute("aria-expanded","true");
-    });
-  });
-  document.getElementById("collapse-all").addEventListener("click", function(){
-    document.querySelectorAll(".ch-head").forEach(closeChapter);
-  });
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
 
-  /* ---- パンくずリスト（開いている階層のフルパスを表示） ---- */
-  var breadcrumbNav = document.getElementById("breadcrumb");
-  var bodySelector = ".ch-body,.sec-body,.item-body";
-  var allHeads = Array.prototype.slice.call(
-    document.querySelectorAll(".ch-head,.sec-head,.item-head")
-  );
-  var parentOf = new Map();
-  var childrenOf = new Map();
-  var rootHeads = [];
-  allHeads.forEach(function(head){
-    var body = head.parentElement.closest(bodySelector);
-    var parent = body ? body.previousElementSibling : null;
-    parentOf.set(head, parent);
-    if(parent){
-      if(!childrenOf.has(parent)){ childrenOf.set(parent, []); }
-      childrenOf.get(parent).push(head);
-    }else{
-      rootHeads.push(head);
-    }
-  });
-  function isOpen(head){ return head.getAttribute("aria-expanded") === "true"; }
-  function openChain(){
-    var chain = [];
-    var candidates = rootHeads;
-    while(true){
-      var open = candidates.filter(isOpen);
-      if(open.length !== 1){ break; }
-      chain.push(open[0]);
-      candidates = childrenOf.get(open[0]) || [];
-    }
-    return chain;
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
   }
-  function updateBreadcrumb(){
-    var chain = openChain();
-    breadcrumbNav.textContent = "";
-    chain.forEach(function(target, idx){
-      if(idx > 0){
-        var sep = document.createElement("span");
-        sep.className = "crumb-sep";
-        sep.textContent = "\u203a";
-        breadcrumbNav.appendChild(sep);
-      }
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "crumb";
-      btn.textContent = target.textContent;
-      btn.addEventListener("click", function(){
-        target.scrollIntoView({behavior:"smooth", block:"start"});
-      });
-      breadcrumbNav.appendChild(btn);
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
     });
   }
-  document.addEventListener("click", function(e){
-    var btn = e.target.closest ? e.target.closest("button") : null;
-    if(!btn || btn.classList.contains("crumb")){ return; }
-    updateStickyOffset();
-    updateBreadcrumb();
-  });
-  window.addEventListener("resize", updateStickyOffset);
-  window.addEventListener("load", updateStickyOffset);
-  updateBreadcrumb();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 })();
 </script>
-
 </body>
 </html>
