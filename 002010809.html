@@ -110,18 +110,20 @@
   pre.term code { color: #fff; }
   code.term { background: #000; color: #fff; border-color: #000; }
 
-  /* 表(カードの中の表のように見せる) */
-  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
-    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* 表 : 共通の規則は、配置(幅・余白・文字の大きさ・セルの余白)だけ。装飾(枠・角丸・影・罫線・見出し行の色)は、 table.data と table.cards にだけ付ける。
+     table.list などの装飾のない表は、打ち消しを書かずに済む。 :where() は、特異度を上げないために使う(幅 640px 以下の table.cards の規則が、これを上書きできるように) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7; }
+  th, td { padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  table:where(.data, .cards) { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
   /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
-  thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
-  thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
-  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
-  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
-  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
-  th { background: var(--box); font-weight: 700; }
-  td + td, th + th, th + td { border-left: 1px solid var(--line); }
-  tbody tr:hover td { background: var(--accent-soft); }
+  table:where(.data, .cards) thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  table:where(.data, .cards) thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  table:where(.data, .cards) caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  table:where(.data, .cards) :is(th, td) { border-bottom: 1px solid var(--line); }
+  table:where(.data, .cards) tr:last-child > :is(td, th) { border-bottom: 0; }
+  table:where(.data, .cards) th { background: var(--box); font-weight: 700; }
+  table:where(.data, .cards) :is(td + td, th + th, th + td) { border-left: 1px solid var(--line); }
+  table:where(.data, .cards) tbody tr:hover td { background: var(--accent-soft); }
 
   /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
   .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
@@ -265,10 +267,9 @@
   .nw { white-space: nowrap; }
   .ta-r { text-align: right; }
   .ta-c { text-align: center; }
-  /* 番号付きの箇条書きの表(table.list) : 文字を大きく(.92rem → 1.125rem 。18px)し、罫線・枠・影・角丸をすべて無くす */
-  table.list { font-size: 1.125rem; border: 0; border-radius: 0; box-shadow: none; }
-  table.list td { border: 0; }
-  /* 番号の列(①、②、…) : 必要最小限の幅にする */
+  /* 箇条書きの表(table.list) : 記号の列と文の列の 2 列。文字を大きくする(.92rem → 1.125rem 。18px)。装飾は、もともと付かない(打ち消しは要らない)。カードにはしない */
+  table.list { font-size: 1.125rem; }
+  /* 記号の列(①、(A)、 ● など) : 必要最小限の幅にする */
   table.list td:first-child { width: 1%; white-space: nowrap; }
   /* 前付は章の番号を持たないので、目次の番号の記号を出さず、連番にも数えない */
   nav.toc > ol > li.front { counter-increment: none; }
@@ -871,7 +872,7 @@
 <p>以下、レベル 3.5 飛行の概要を述べる。</p>
 <p>(1) レベル 3.5 飛行の位置づけ</p>
 <p>レベル 3.5 飛行は、山、海水域、河川・湖沼、森林、農用地等の人口密度が低い地域といった第三者が存在する可能性が低い場所(※夜間含む）で行うものであり、飛行経路下に歩行者等がいない無人地帯であることをデジタル技術の活用（機上カメラ）によって確認することで立入管理措置を代替し、経路を特定したうえで行う飛行であることから、カテゴリーⅡ飛行（レベル 3 飛行）に該当する。</p>
-<table>
+<table class="data">
 <tbody>
 <tr><th colspan="2" class="ta-c">カテゴリーⅡ飛行 ( レベル 3 )</th><th rowspan="2" class="ta-c">カテゴリーⅢ飛行 ( レベル 4 )</th></tr>
 <tr><th></th><th class="ta-c">カテゴリーⅡ飛行 ( レベル 3.5 )</th></tr>
@@ -1041,7 +1042,7 @@
 </tbody>
 </table>
 <p>「無人航空機操縦者技能証明に係る行政処分に関する基準」に定める「過去に処分等を受けている場合の取扱表」</p>
-<table>
+<table class="data">
 <tbody>
 <tr><th class="ta-c">過去の処分等/今回相当処分等</th><th class="ta-c">(過去の処分等）<br>口頭注意又は文書警告</th><th class="ta-c">(過去の処分等）<br>技能証明の効力停止</th><th class="ta-c">(過去の処分等）<br>技能証明の取消</th></tr>
 <tr><td class="ta-c">(今回相当処分等）<br>口頭注意又は文書警告</td><td class="ta-c">加重 2 点</td><td class="ta-c">加重 3 点</td><td class="ta-c">加重 4 点</td></tr>
