@@ -274,11 +274,27 @@
   /* 前付は章の番号を持たないので、目次の番号の記号を出さず、連番にも数えない */
   nav.toc > ol > li.front { counter-increment: none; }
   nav.toc > ol > li.front > a::before, nav.toc > ol > li.front > ol a::before { display: none; }
+  /* パンくずリスト : 本文の上端に常に表示し、読んでいる章・節・項を示す。 1 行に収め、長いときは帯の中だけを横に送る */
+  nav.crumb { position: sticky; top: 0; z-index: 20; margin: -56px 0 1.6rem; background: var(--bg); border-bottom: 1px solid var(--line); }
+  nav.crumb ol { display: flex; align-items: center; height: 3rem; margin: 0; padding: 0; list-style: none; overflow-x: auto; white-space: nowrap; font-size: .85rem; scrollbar-width: none; }
+  nav.crumb li { margin: 0; }
+  nav.crumb li + li::before { content: "›"; padding: 0 .6em; color: var(--muted); }
+  nav.crumb a { text-decoration: none; }
+  nav.crumb a:hover { text-decoration: underline; }
+  nav.crumb li:last-child a { font-weight: 700; }
+  h2, h3, h4 { scroll-margin-top: 4rem; }
+  @media (max-width: 640px) { nav.crumb { margin-top: -40px; } }
+  @media print { nav.crumb { display: none; } }
 </style>
 </head>
 <body>
 <main>
-<p class="kicker"><a href="index.html">← ホーム</a></p>
+<nav class="crumb" aria-label="パンくずリスト">
+<ol>
+<li><a href="index.html">ホーム</a></li>
+<li><a href="#">教則（第 5 版）</a></li>
+</ol>
+</nav>
 <h1>無人航空機の飛行の安全に関する教則（第 5 版）</h1>
 <div class="meta">出典:国土交通省『無人航空機の飛行の安全に関する教則（第 5 版）』（令和 8 年 7 月 7 日公布・令和 8 年 7 月 14 日適用）を単一 HTML に変換したもの。</div>
 <nav class="toc" aria-label="目次">
@@ -2091,6 +2107,35 @@
   topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
   doc.body.appendChild(topBtn);
 
+  /* ---------- パンくずリスト(読んでいる章・節・項を追う) ---------- */
+  var crumb = doc.querySelector('nav.crumb');
+  var crumbList = crumb.querySelector('ol');
+  var heads = doc.querySelectorAll('main h2[id], main h3[id], main h4[id]');
+  var crumbKey = '';
+  function updateCrumb() {
+    var limit = crumb.getBoundingClientRect().bottom + 24;
+    var path = [];
+    for (var i = 0; i < heads.length; i++) {
+      if (heads[i].getBoundingClientRect().top > limit) break;
+      var depth = Number(heads[i].tagName.charAt(1)) - 2;
+      path.length = depth;
+      path[depth] = heads[i];
+    }
+    var key = path.map(function (h) { return h ? h.id : ''; }).join('/');
+    if (key === crumbKey) return;
+    crumbKey = key;
+    while (crumbList.children.length > 2) crumbList.removeChild(crumbList.lastChild);
+    path.forEach(function (h) {
+      if (!h) return;
+      var li = doc.createElement('li'), a = doc.createElement('a');
+      a.href = '#' + h.id;
+      a.textContent = Array.prototype.map.call(h.childNodes, function (n) { return n.textContent; }).join(' ');
+      li.appendChild(a);
+      crumbList.appendChild(li);
+    });
+    crumbList.scrollLeft = crumbList.scrollWidth;
+  }
+
   var ticking = false;
   function onScroll() {
     if (ticking) return;
@@ -2099,10 +2144,12 @@
       var h = root.scrollHeight - window.innerHeight;
       bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
       topBtn.classList.toggle('show', window.scrollY > 600);
+      updateCrumb();
       ticking = false;
     });
   }
   window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
   onScroll();
 })();
 </script>
