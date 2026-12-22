@@ -274,9 +274,9 @@
   /* 前付は章の番号を持たないので、目次の番号の記号を出さず、連番にも数えない */
   nav.toc > ol > li.front { counter-increment: none; }
   nav.toc > ol > li.front > a::before, nav.toc > ol > li.front > ol a::before { display: none; }
-  /* パンくずリスト : 本文の上端に常に表示し、読んでいる章・節・項を示す。 1 行に収め、長いときは帯の中だけを横に送る */
-  nav.crumb { position: sticky; top: 0; z-index: 20; margin: -56px 0 1.6rem; background: var(--bg); border-bottom: 1px solid var(--line); }
-  nav.crumb ol { display: flex; align-items: center; height: 3rem; margin: 0; padding: 0; list-style: none; overflow-x: auto; white-space: nowrap; font-size: .85rem; scrollbar-width: none; }
+  /* パンくずリスト : 本文の上端に常に表示し、読んでいる章・節・項を示す。 1 行に収まらないときは折り返す。本文がずれないよう、帯が確保する高さは 3rem のままにし、増えた行は本文の上に重ねる */
+  nav.crumb { position: sticky; top: 0; z-index: 20; height: 3rem; margin: -56px 0 1.6rem; }
+  nav.crumb ol { display: flex; flex-wrap: wrap; align-items: center; align-content: center; box-sizing: border-box; min-height: 3rem; margin: 0; padding: .35rem 0; list-style: none; line-height: 1.5; font-size: .85rem; background: var(--bg); border-bottom: 1px solid var(--line); }
   nav.crumb li { margin: 0; }
   nav.crumb li + li::before { content: "›"; padding: 0 .6em; color: var(--muted); }
   nav.crumb a { text-decoration: none; }
@@ -2112,18 +2112,16 @@
   var crumbList = crumb.querySelector('ol');
   var heads = doc.querySelectorAll('main h2[id], main h3[id], main h4[id]');
   var crumbKey = '';
-  function updateCrumb() {
-    var limit = crumb.getBoundingClientRect().bottom + 24;
-    var path = [];
-    for (var i = 0; i < heads.length; i++) {
-      if (heads[i].getBoundingClientRect().top > limit) break;
-      var depth = Number(heads[i].tagName.charAt(1)) - 2;
-      path.length = depth;
-      path[depth] = heads[i];
-    }
-    var key = path.map(function (h) { return h ? h.id : ''; }).join('/');
-    if (key === crumbKey) return;
-    crumbKey = key;
+  var crumbWidth = 0;
+  var paths = [], stack = [];
+  Array.prototype.forEach.call(heads, function (h) {
+    var depth = Number(h.tagName.charAt(1)) - 2;
+    stack.length = depth;
+    stack[depth] = h;
+    paths.push(stack.slice());
+  });
+  var margins = [];
+  function renderCrumb(path) {
     while (crumbList.children.length > 2) crumbList.removeChild(crumbList.lastChild);
     path.forEach(function (h) {
       if (!h) return;
@@ -2133,8 +2131,37 @@
       li.appendChild(a);
       crumbList.appendChild(li);
     });
-    crumbList.scrollLeft = crumbList.scrollWidth;
   }
+  /* 帯の高さは章・節・項で変わるので、見出しごとに測り、移動先が帯に隠れない余白にする。幅が変わったら測り直す */
+  function fitHeads() {
+    if (crumb.clientWidth === crumbWidth) return false;
+    crumbWidth = crumb.clientWidth;
+    for (var i = 0; i < heads.length; i++) {
+      renderCrumb(paths[i]);
+      margins[i] = Math.ceil(crumbList.getBoundingClientRect().height) + 16;
+      heads[i].style.scrollMarginTop = margins[i] + 'px';
+    }
+    crumbKey = null;
+    return true;
+  }
+  function updateCrumb() {
+    fitHeads();
+    var last = -1;
+    for (var i = 0; i < heads.length; i++) {
+      if (heads[i].getBoundingClientRect().top > margins[i] + 8) break;
+      last = i;
+    }
+    var path = last < 0 ? [] : paths[last];
+    var key = path.map(function (h) { return h ? h.id : ''; }).join('/');
+    if (key === crumbKey) return;
+    crumbKey = key;
+    renderCrumb(path);
+  }
+
+  /* 読み込み時に #id へ移動した場合は、余白を設定してから移動し直す */
+  fitHeads();
+  var target = location.hash && doc.getElementById(location.hash.slice(1));
+  if (target) target.scrollIntoView({ behavior: 'instant' });
 
   var ticking = false;
   function onScroll() {
